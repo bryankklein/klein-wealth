@@ -1,6 +1,7 @@
 'use server'
 
 import {Resend} from 'resend'
+import {spamReason} from './spam-rules'
 
 const resend = new Resend(process.env.RESEND_API_KEY)
 
@@ -45,6 +46,20 @@ export async function submitContactForm(
       errors,
       message: 'Please correct the highlighted fields.',
     }
+  }
+
+  // Spam rules (see spam-rules.ts) — drop silently, but log why.
+  const reason = spamReason({
+    name,
+    email,
+    phone,
+    message,
+    loadedAt: String(formData.get('loaded_at') ?? ''),
+    now: Date.now(),
+  })
+  if (reason) {
+    console.log(`[contact-spam] dropped: ${reason} | email=${email} | name=${name}`)
+    return {status: 'success', message: "Thanks — we'll be in touch soon."}
   }
 
   try {

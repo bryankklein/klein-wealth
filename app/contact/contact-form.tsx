@@ -1,6 +1,6 @@
 'use client'
 
-import {useActionState} from 'react'
+import {useActionState, useEffect, useRef} from 'react'
 import {submitContactForm, type ContactFormState} from './actions'
 
 const initialContactState: ContactFormState = {status: 'idle'}
@@ -18,6 +18,13 @@ export function ContactForm() {
     submitContactForm,
     initialContactState,
   )
+
+  // Set after the page is live in the browser (not during server render),
+  // so the timestamp reflects when the visitor actually saw the form.
+  const loadedAtRef = useRef<HTMLInputElement>(null)
+  useEffect(() => {
+    if (loadedAtRef.current) loadedAtRef.current.value = String(Date.now())
+  }, [])
 
   if (state.status === 'success') {
     return (
@@ -48,6 +55,10 @@ export function ContactForm() {
           />
         </label>
       </div>
+
+      {/* Speed check — records when the form appeared; the server rejects
+          submissions faster than a person could type. */}
+      <input type="hidden" name="loaded_at" ref={loadedAtRef} />
 
       <Field
         label="Name"
