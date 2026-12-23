@@ -1,9 +1,21 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ClosingCta } from "@/components/closing-cta";
+import { HeroVideo } from "@/components/hero-video";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { formatMonthYear } from "@/lib/format-date";
 import { client } from "@/sanity/lib/client";
 import { recentPostsQuery } from "@/sanity/lib/queries";
+import { JsonLd } from "@/components/json-ld";
+import { firmSchema, pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata({
+  title: "Financial Advisor in St. Johns, FL | Klein Wealth Management",
+  description:
+    "Independent fiduciary financial advisor in St. Johns, FL, providing personalized financial planning and wealth management in person and virtually.",
+  path: "",
+});
 
 export const revalidate = 60;
 
@@ -15,6 +27,11 @@ type RecentPost = {
   excerpt?: string;
 };
 
+const sectionHeading =
+  "font-serif text-4xl leading-[1.08] tracking-[-0.035em] text-ink lg:text-6xl";
+const textLink =
+  "border-b border-transparent py-1 text-[15px] font-semibold text-accent transition-colors hover:border-gold";
+
 export default async function HomePage() {
   const recentPosts = await client.fetch<RecentPost[]>(
     recentPostsQuery,
@@ -25,11 +42,15 @@ export default async function HomePage() {
   return (
     <div className="min-h-screen bg-background">
       <SiteHeader />
-      <main>
+      <main id="main">
+        <JsonLd data={firmSchema} />
         <Hero />
-        <FiduciaryPromise />
-        <HowWeWork />
+        <Credentials />
+        <Chapters />
+        <WhatMatters />
+        <ServiceList />
         {recentPosts.length > 0 && <RecentInsights posts={recentPosts} />}
+        <ClosingCta />
       </main>
       <SiteFooter />
     </div>
@@ -38,42 +59,32 @@ export default async function HomePage() {
 
 function Hero() {
   return (
-    <section className="relative min-h-screen">
-      <div className="absolute inset-0">
-        <Image
-          src="/images/hero.jpg"
-          alt="Quiet study interior with reading chair and window"
-          fill
-          className="object-cover"
-          priority
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-ink/80 via-ink/60 to-transparent" />
-      </div>
-
-      <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-8 min-h-screen flex items-center">
-        <div className="max-w-2xl py-32">
-          <p className="text-background/70 text-xs tracking-[0.15em] uppercase mb-6">
-            Independent Registered Investment Advisor
-          </p>
-
-          <h1 className="font-serif font-light text-4xl md:text-5xl lg:text-6xl text-background leading-[1.15] tracking-[0.01em] mb-8 text-balance">
-            Wealth, on your terms.
+    <section className="relative flex min-h-[600px] items-end overflow-hidden bg-navy md:min-h-[clamp(510px,68vh,730px)] md:items-center">
+      <Image
+        src="/images/hero-beach.jpg"
+        alt="Older couple walking hand in hand along the shoreline"
+        fill
+        priority
+        sizes="100vw"
+        className="object-cover object-[57%_center] md:object-center"
+      />
+      <HeroVideo />
+      <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-navy/95 via-navy/65 via-40% to-transparent to-85% md:bg-linear-to-r md:from-navy/85 md:via-navy/60 md:to-navy/5" />
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-6 pt-20 pb-24 md:py-20 lg:px-8">
+        <div className="max-w-xl text-white">
+          <h1 className="font-serif text-[clamp(3.1rem,6.5vw,6.5rem)] leading-none tracking-[-0.04em]">
+            Your wealth.
+            <br />
+            Your life.
           </h1>
-
-          <p className="text-background/80 text-lg md:text-xl leading-relaxed max-w-xl mb-10">
-            As a CFP® professional with over 20 years of experience, we provide
-            personalized fiduciary financial planning built around your life —
-            not products or commissions.
+          <p className="mt-6 max-w-sm font-serif text-xl leading-snug lg:text-2xl">
+            Independent financial planning for the life you envision.
           </p>
-
           <Link
             href="/contact"
-            className="inline-flex items-center text-background/90 hover:text-background transition-colors text-sm tracking-wide group"
+            className="mt-8 inline-flex min-h-12 items-center border border-white px-6 text-sm font-medium transition-colors hover:bg-white hover:text-navy"
           >
-            Schedule a conversation
-            <span className="ml-2 group-hover:translate-x-1 transition-transform">
-              →
-            </span>
+            Schedule a Conversation
           </Link>
         </div>
       </div>
@@ -81,210 +92,182 @@ function Hero() {
   );
 }
 
-function FiduciaryPromise() {
+function Credentials() {
   return (
-    <section className="py-10 lg:py-14 bg-background">
-      <div className="mx-auto max-w-7xl px-6 lg:px-8">
-        <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-          <div className="lg:col-span-7">
-            <p className="text-accent text-xs tracking-[0.15em] uppercase mb-3">
-              Our Philosophy
-            </p>
-            <h2 className="font-serif font-light text-2xl lg:text-3xl text-ink leading-[1.2] tracking-[0.015em]">
-              The Fiduciary Promise
-            </h2>
-
-            <div className="mt-8 space-y-4 text-foreground/80 leading-relaxed text-[15px]">
-              <p>
-                Doing the right thing is the only thing to do. In an industry
-                often driven by commissions and product sales, we chose a
-                different path — acting as fiduciaries on every piece of
-                financial advice we give, operating with transparency,
-                avoiding conflicts of interest, and putting the client first.
-              </p>
-
-              <p>The tenets under which we operate:</p>
-
-              <ul className="space-y-3">
-                {[
-                  "As fiduciaries, we will put our clients' interests first, ahead of our own.",
-                  "We will avoid conflicts of interest whenever possible, and will disclose any unavoidable conflicts of interest should they arise.",
-                  "We will serve our clients with integrity, objectivity, honesty, and professionalism.",
-                  "We will provide full and fair disclosure of all fees charged to clients.",
-                  "We will provide our written privacy policy, code of ethics, business practices, and professional responsibilities.",
-                  "We will invest our own assets in the same portfolios that we recommend to clients.",
-                ].map((tenet) => (
-                  <li key={tenet} className="flex">
-                    <span
-                      className="mr-3 text-accent flex-shrink-0"
-                      aria-hidden="true"
-                    >
-                      —
-                    </span>
-                    <span>{tenet}</span>
-                  </li>
-                ))}
-              </ul>
-
-              <p>
-                The result of our fiduciary promise is that we will act as
-                champions for our clients&apos; best interests.
-              </p>
-            </div>
-          </div>
-
-          <div className="lg:col-span-5">
-            <div className="relative aspect-[4/3] w-full">
-              <Image
-                src="/images/detail.jpg"
-                alt="Fountain pen resting on an open notebook"
-                fill
-                className="object-cover"
-              />
-            </div>
-          </div>
-        </div>
-      </div>
+    <section aria-label="Credentials" className="bg-linen py-5 lg:py-6">
+      <ul className="mx-auto grid max-w-7xl grid-cols-3 divide-x divide-gold px-3 text-center font-serif text-sm text-ink sm:text-lg lg:px-8 lg:text-xl">
+        {[
+          "20+ Years of Experience",
+          "CFP® Professional",
+          "Fee-Only Fiduciary",
+        ].map((item) => (
+          <li key={item} className="flex items-center justify-center px-2">
+            {item}
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
 
-function HowWeWork() {
-  const steps = [
-    {
-      number: "01",
-      title: "Listen",
-      description:
-        "We begin with a deep conversation about your life, your values, and your aspirations. Understanding what matters most to you is the foundation of everything that follows.",
-      image: "/images/listen.jpg",
-      alt: "Two people in thoughtful conversation",
-    },
-    {
-      number: "02",
-      title: "Plan",
-      description:
-        "Together, we craft a comprehensive financial plan tailored to your unique circumstances — one that adapts as your life evolves and markets shift.",
-      image: "/images/plan.jpg",
-      alt: "Documents and pen on a desk",
-    },
-    {
-      number: "03",
-      title: "Steward",
-      description:
-        "With your plan as our guide, we manage your investments with discipline and care, providing ongoing counsel and making adjustments as life unfolds.",
-      image: "/images/steward.jpg",
-      alt: "Hands carefully tending to details",
-    },
-  ];
+const chapters = [
+  {
+    title: "Preparing for Retirement",
+    body: "Create a clear plan for your next chapter.",
+    href: "/services#financial-planning",
+  },
+  {
+    title: "Living in Retirement",
+    body: "Navigate income, investments and life’s transitions.",
+    href: "/services#retirement-income",
+  },
+  {
+    title: "Planning Your Legacy",
+    body: "Help protect what you’ve built for those you love.",
+    href: "/services#financial-planning",
+  },
+];
 
+function Chapters() {
   return (
-    <section className="pt-8 lg:pt-12 pb-8 lg:pb-12 border-t border-border/50">
+    <section className="py-14 lg:py-24">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
-        <div className="mb-8 lg:mb-10">
-          <p className="text-accent text-xs tracking-[0.15em] uppercase mb-3">
-            Our Process
+        <div className="mx-auto mb-10 max-w-4xl text-center lg:mb-12">
+          <h2 className={sectionHeading}>A plan for every chapter of life.</h2>
+          <p className="mt-4 text-lg">
+            Personalized guidance as your priorities evolve.
           </p>
-          <h2 className="font-serif font-light text-2xl lg:text-3xl text-ink leading-[1.2] tracking-[0.015em]">
-            How we work
-          </h2>
         </div>
-
-        <div className="grid md:grid-cols-3 gap-10 lg:gap-12 items-stretch">
-          {steps.map((step) => (
-            <div key={step.number} className="flex flex-col h-full">
-              <span className="font-mono text-accent text-sm tracking-wider mb-3 block">
-                {step.number}
-              </span>
-              <h3 className="font-serif font-light text-xl lg:text-2xl text-ink mb-3 tracking-[0.01em]">
-                {step.title}
+        <div className="grid divide-y divide-gold border-t border-gold md:grid-cols-3 md:divide-x md:divide-y-0 md:pt-8">
+          {chapters.map((chapter) => (
+            <article
+              key={chapter.title}
+              className="flex flex-col items-start py-7 md:px-6 md:py-0 md:first:pl-0 md:last:pr-0 lg:px-9"
+            >
+              <h3 className="max-w-64 font-serif text-3xl leading-tight tracking-[-0.025em] text-ink lg:text-[2.6rem]">
+                {chapter.title}
               </h3>
-              <p className="text-foreground/80 leading-relaxed text-[15px] mb-6">
-                {step.description}
-              </p>
-              <div className="relative aspect-[4/3] w-full mt-auto">
-                <Image
-                  src={step.image}
-                  alt={step.alt}
-                  fill
-                  className="object-cover"
-                />
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function formatMonthYear(iso: string) {
-  return new Date(iso).toLocaleDateString("en-US", {
-    month: "short",
-    year: "numeric",
-  });
-}
-
-function RecentInsights({ posts }: { posts: RecentPost[] }) {
-  return (
-    <section className="pt-8 lg:pt-12 pb-14 lg:pb-20 border-t border-border/50">
-      <div className="mx-auto max-w-7xl px-6 lg:px-8">
-        <div className="flex items-end justify-between mb-12 lg:mb-16">
-          <div>
-            <p className="text-accent text-xs tracking-[0.15em] uppercase mb-4">
-              From the Blog
-            </p>
-            <h2 className="font-serif font-light text-3xl lg:text-4xl text-ink leading-[1.2] tracking-[0.015em]">
-              Recent Insights
-            </h2>
-          </div>
-
-          <Link
-            href="/insights"
-            className="hidden md:inline-flex items-center text-accent hover:text-ink transition-colors text-sm tracking-wide group"
-          >
-            View all
-            <span className="ml-2 group-hover:translate-x-1 transition-transform">
-              →
-            </span>
-          </Link>
-        </div>
-
-        <div className="grid md:grid-cols-3 gap-8 lg:gap-12">
-          {posts.map((post) => (
-            <article key={post._id} className="group">
-              <time className="font-mono text-muted-foreground text-xs tracking-wider block mb-3">
-                {formatMonthYear(post.publishedAt)}
-              </time>
-              <h3 className="font-serif font-light text-lg lg:text-xl text-ink mb-3 leading-snug tracking-[0.005em] group-hover:text-accent transition-colors">
-                <Link href={`/insights/${post.slug}`}>{post.title}</Link>
-              </h3>
-              {post.excerpt && (
-                <p className="text-foreground/70 text-sm leading-relaxed mb-4 line-clamp-2">
-                  {post.excerpt}
-                </p>
-              )}
+              <p className="mt-4 mb-5 max-w-xs">{chapter.body}</p>
               <Link
-                href={`/insights/${post.slug}`}
-                className="inline-flex items-center text-accent hover:text-ink transition-colors text-sm group/link"
+                href={chapter.href}
+                aria-label={`Learn more: ${chapter.title}`}
+                className={`mt-auto ${textLink}`}
               >
-                Read
-                <span className="ml-1 group-hover/link:translate-x-0.5 transition-transform">
-                  →
-                </span>
+                Learn More →
               </Link>
             </article>
           ))}
         </div>
+      </div>
+    </section>
+  );
+}
 
-        <Link
-          href="/insights"
-          className="md:hidden inline-flex items-center text-accent hover:text-ink transition-colors text-sm tracking-wide group mt-12"
-        >
-          View all insights
-          <span className="ml-2 group-hover:translate-x-1 transition-transform">
-            →
-          </span>
-        </Link>
+function WhatMatters() {
+  return (
+    <section className="relative overflow-hidden bg-linen md:flex md:min-h-[565px] md:items-center md:py-8">
+      {/* Phones: photo on top, card below, so the card never covers faces. */}
+      <div className="relative aspect-[4/3] md:absolute md:inset-0 md:aspect-auto">
+        <Image
+          src="/images/family-lunch.jpg"
+          alt="Three generations of a family sharing lunch on a terrace above a lake"
+          fill
+          sizes="(max-width: 767px) 135vw, 100vw"
+          className="object-cover object-[92%_center] md:object-center"
+        />
+      </div>
+      <div className="relative mx-auto -mt-8 w-full max-w-7xl px-6 pb-10 md:mt-0 md:pb-0 lg:px-8">
+        <div className="bg-ivory/98 md:max-w-[430px] p-7 shadow-[0_10px_35px_rgba(17,30,46,0.08)] md:w-[46%] md:p-8 lg:px-10">
+          <h2 className="font-serif text-3xl leading-[1.08] tracking-[-0.03em] text-ink lg:text-[2.9rem]">
+            Built around what matters most.
+          </h2>
+          <ul className="mt-5 mb-6 font-serif text-lg text-ink">
+            {[
+              "A personalized financial plan",
+              "Disciplined investment management",
+              "Ongoing fiduciary guidance",
+            ].map((item) => (
+              <li key={item} className="border-b border-gold py-2.5">
+                {item}
+              </li>
+            ))}
+          </ul>
+          <Link href="/services" className={textLink}>
+            Discover Our Approach
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ServiceList() {
+  return (
+    <section className="bg-white py-14 lg:py-20">
+      <div className="mx-auto max-w-5xl px-6 lg:px-8">
+        <h2 className={`text-center ${sectionHeading}`}>
+          A more connected approach to wealth.
+        </h2>
+        <p className="mx-auto mt-5 mb-9 max-w-3xl text-center text-lg">
+          Klein Wealth Management is an independent, fee-only fiduciary
+          financial advisor in St. Johns, Florida, near Jacksonville. We bring
+          financial planning, retirement planning and investment management
+          together, in person or as your virtual financial advisor.
+        </p>
+        <ul className="grid md:grid-cols-2 md:gap-x-14">
+          {[
+            { label: "Financial Planning", id: "financial-planning" },
+            { label: "Investment Management", id: "investment-management" },
+            { label: "Retirement Income Planning", id: "retirement-income" },
+            { label: "Tax-Aware Strategies", id: "tax-aware" },
+          ].map((service) => (
+            <li key={service.id} className="border-b border-gold">
+              <Link
+                href={`/services#${service.id}`}
+                className="block pt-4 pb-3 font-serif text-xl text-ink transition-colors hover:text-accent lg:text-2xl"
+              >
+                {service.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+function RecentInsights({ posts }: { posts: RecentPost[] }) {
+  return (
+    <section className="py-14 lg:py-20">
+      <div className="mx-auto max-w-7xl px-6 lg:px-8">
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+          <h2 className="font-serif text-3xl tracking-[-0.025em] text-ink lg:text-4xl">
+            Recent insights
+          </h2>
+          <Link href="/insights" className={textLink}>
+            View all insights →
+          </Link>
+        </div>
+        <div className="grid divide-y divide-border border-y border-gold md:grid-cols-3 md:divide-x md:divide-y-0">
+          {posts.map((post) => (
+            <article
+              key={post._id}
+              className="py-6 md:px-6 md:first:pl-0 md:last:pr-0"
+            >
+              <time dateTime={post.publishedAt} className="text-xs text-accent">
+                {formatMonthYear(post.publishedAt)}
+              </time>
+              <h3 className="mt-2 font-serif text-xl leading-snug text-ink">
+                <Link
+                  href={`/insights/${post.slug}`}
+                  className="transition-colors hover:text-accent"
+                >
+                  {post.title}
+                </Link>
+              </h3>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
   );

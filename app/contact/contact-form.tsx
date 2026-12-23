@@ -1,48 +1,56 @@
-'use client'
+"use client";
 
-import {useActionState, useEffect, useRef} from 'react'
-import {submitContactForm, type ContactFormState} from './actions'
+import {
+  useActionState,
+  useEffect,
+  useRef,
+  type ComponentProps,
+  type ReactNode,
+} from "react";
+import { submitContactForm, type ContactFormState } from "./actions";
 
-const initialContactState: ContactFormState = {status: 'idle'}
+const initialContactState: ContactFormState = { status: "idle" };
 
 const topics = [
-  'General inquiry',
-  'Financial planning',
-  'Investment management',
-  'Retirement planning',
-  'Becoming a client',
-]
+  "Retirement planning",
+  "Financial planning",
+  "Investment management",
+  "Tax-aware strategies",
+  "Existing client inquiry",
+  "Something else",
+];
+
+const inputStyle =
+  "w-full min-w-0 border border-[#8a8f8f] bg-white px-3 py-2.5 text-base font-normal text-ink placeholder:text-[#5f7280] focus:outline-2 focus:outline-offset-1 focus:outline-slate aria-invalid:border-red-700";
 
 export function ContactForm() {
   const [state, formAction, pending] = useActionState(
     submitContactForm,
     initialContactState,
-  )
+  );
 
   // Set after the page is live in the browser (not during server render),
   // so the timestamp reflects when the visitor actually saw the form.
-  const loadedAtRef = useRef<HTMLInputElement>(null)
+  const loadedAtRef = useRef<HTMLInputElement>(null);
   useEffect(() => {
-    if (loadedAtRef.current) loadedAtRef.current.value = String(Date.now())
-  }, [])
+    if (loadedAtRef.current) loadedAtRef.current.value = String(Date.now());
+  }, []);
 
-  if (state.status === 'success') {
+  if (state.status === "success") {
     return (
-      <div className="max-w-xl py-4">
-        <p className="font-serif font-light text-2xl lg:text-3xl text-ink leading-[1.2] tracking-[0.01em] mb-4">
-          Thank you.
-        </p>
-        <p className="text-foreground/80 leading-relaxed text-[15px]">
-          {state.message ||
-            "We'll be in touch within a few business days."}
-        </p>
+      <div role="status" className="border-t border-gold pt-6">
+        <p className="mb-3 font-serif text-3xl text-ink">Thank you.</p>
+        <p>{state.message}</p>
       </div>
-    )
+    );
   }
 
+  // After a problem, the server sends back what was typed so nothing is lost.
+  const typed = state.values;
+
   return (
-    <form action={formAction} className="space-y-8 max-w-xl" noValidate>
-      {/* Honeypot — hidden from real users; bots tend to fill every field. */}
+    <form action={formAction}>
+      {/* Honeypot: hidden from real users; bots tend to fill every field. */}
       <div className="hidden" aria-hidden="true">
         <label>
           Company
@@ -56,131 +64,120 @@ export function ContactForm() {
         </label>
       </div>
 
-      {/* Speed check — records when the form appeared; the server rejects
+      {/* Speed check: records when the form appeared; the server rejects
           submissions faster than a person could type. */}
       <input type="hidden" name="loaded_at" ref={loadedAtRef} />
 
-      <Field
-        label="Name"
-        name="name"
-        required
-        error={state.errors?.name}
-      />
-
-      <Field
-        label="Email"
-        name="email"
-        type="email"
-        required
-        error={state.errors?.email}
-      />
-
-      <Field
-        label="Phone (optional)"
-        name="phone"
-        type="tel"
-      />
-
-      <div>
-        <label
-          htmlFor="topic"
-          className="block text-xs tracking-[0.15em] uppercase text-muted-foreground mb-2"
-        >
-          Topic *
-        </label>
-        <select
-          id="topic"
-          name="topic"
-          required
-          defaultValue=""
-          className="w-full bg-transparent border-b border-border focus:border-accent focus:outline-none py-2 text-foreground text-[15px]"
-        >
-          <option value="" disabled>
-            Choose one
-          </option>
-          {topics.map((t) => (
-            <option key={t} value={t}>
-              {t}
+      <div className="grid gap-x-5 gap-y-4 lg:grid-cols-2">
+        <Field label="Full name *" error={state.errors?.name}>
+          <Input
+            name="name"
+            autoComplete="name"
+            placeholder="Your name"
+            required
+            defaultValue={typed?.name}
+            aria-invalid={!!state.errors?.name}
+          />
+        </Field>
+        <Field label="Email address *" error={state.errors?.email}>
+          <Input
+            name="email"
+            type="email"
+            autoComplete="email"
+            placeholder="Your email"
+            required
+            defaultValue={typed?.email}
+            aria-invalid={!!state.errors?.email}
+          />
+        </Field>
+        <Field label="Phone (optional)">
+          <Input
+            name="phone"
+            type="tel"
+            autoComplete="tel"
+            placeholder="Your phone number"
+            defaultValue={typed?.phone}
+          />
+        </Field>
+        <Field label="I’d like to discuss *" error={state.errors?.topic}>
+          {/* The key makes the browser keep the chosen topic after an error. */}
+          <select
+            key={typed?.topic}
+            name="topic"
+            required
+            defaultValue={typed?.topic ?? ""}
+            aria-invalid={!!state.errors?.topic}
+            className={inputStyle}
+          >
+            <option value="" disabled>
+              Select a topic
             </option>
-          ))}
-        </select>
-        {state.errors?.topic && <ErrorText>{state.errors.topic}</ErrorText>}
+            {topics.map((topic) => (
+              <option key={topic}>{topic}</option>
+            ))}
+          </select>
+        </Field>
+        <Field
+          label="Message *"
+          error={state.errors?.message}
+          className="lg:col-span-2"
+        >
+          <textarea
+            name="message"
+            required
+            rows={5}
+            placeholder="How can we help?"
+            defaultValue={typed?.message}
+            aria-invalid={!!state.errors?.message}
+            className={`${inputStyle} resize-y`}
+          />
+        </Field>
       </div>
 
-      <div>
-        <label
-          htmlFor="message"
-          className="block text-xs tracking-[0.15em] uppercase text-muted-foreground mb-2"
-        >
-          Message *
-        </label>
-        <textarea
-          id="message"
-          name="message"
-          required
-          rows={6}
-          className="w-full bg-transparent border-b border-border focus:border-accent focus:outline-none py-2 text-foreground text-[15px] resize-none"
-        />
-        {state.errors?.message && (
-          <ErrorText>{state.errors.message}</ErrorText>
+      <p className="mt-4 mb-5 text-xs leading-relaxed text-muted-foreground">
+        Please do not include account numbers, passwords, Social Security
+        numbers or other sensitive financial information.
+      </p>
+
+      <div role="alert">
+        {state.status === "error" && state.message && (
+          <p className="mb-4 text-sm text-red-700">{state.message}</p>
         )}
       </div>
-
-      {state.status === 'error' && state.message && (
-        <p className="text-sm text-red-700">{state.message}</p>
-      )}
 
       <button
         type="submit"
         disabled={pending}
-        className="inline-flex items-center text-accent hover:text-ink transition-colors text-sm tracking-wide group disabled:opacity-50 disabled:cursor-not-allowed"
+        className="min-h-12 w-full bg-navy px-6 text-sm font-semibold text-white transition-colors hover:bg-accent disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
       >
-        {pending ? 'Sending…' : 'Send message'}
-        <span className="ml-2 group-hover:translate-x-1 transition-transform">
-          →
-        </span>
+        {pending ? "Sending…" : "Send message"}
       </button>
     </form>
-  )
+  );
 }
 
 function Field({
   label,
-  name,
-  type = 'text',
-  required,
   error,
+  className = "",
+  children,
 }: {
-  label: string
-  name: string
-  type?: string
-  required?: boolean
-  error?: string
+  label: string;
+  error?: string;
+  className?: string;
+  children: ReactNode;
 }) {
   return (
-    <div>
-      <label
-        htmlFor={name}
-        className="block text-xs tracking-[0.15em] uppercase text-muted-foreground mb-2"
-      >
-        {label}
-        {required && ' *'}
-      </label>
-      <input
-        id={name}
-        name={name}
-        type={type}
-        required={required}
-        autoComplete={
-          name === 'email' ? 'email' : name === 'phone' ? 'tel' : name === 'name' ? 'name' : undefined
-        }
-        className="w-full bg-transparent border-b border-border focus:border-accent focus:outline-none py-2 text-foreground text-[15px]"
-      />
-      {error && <ErrorText>{error}</ErrorText>}
-    </div>
-  )
+    <label
+      className={`flex min-w-0 flex-col gap-1.5 text-[13px] font-semibold text-ink ${className}`}
+    >
+      {label}
+      {children}
+      {error && <span className="font-normal text-red-700">{error}</span>}
+    </label>
+  );
 }
 
-function ErrorText({children}: {children: React.ReactNode}) {
-  return <p className="text-xs text-red-700 mt-1">{children}</p>
+function Input(props: ComponentProps<"input">) {
+  return <input className={inputStyle} {...props} />;
 }

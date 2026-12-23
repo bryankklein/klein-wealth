@@ -45,3 +45,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# redesign source files (large originals; web-ready copies live in public/)
+/klein-wealth-enhancement/
