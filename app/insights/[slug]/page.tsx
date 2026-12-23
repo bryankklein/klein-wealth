@@ -5,6 +5,9 @@ import {notFound} from 'next/navigation'
 import {PortableText, type PortableTextComponents} from '@portabletext/react'
 import {SiteHeader} from '@/components/site-header'
 import {SiteFooter} from '@/components/site-footer'
+import {JsonLd} from '@/components/json-ld'
+import {formatDate} from '@/lib/format-date'
+import {articleSchema, breadcrumbSchema, pageMetadata, shorten} from '@/lib/seo'
 import {client} from '@/sanity/lib/client'
 import {urlFor} from '@/sanity/lib/image'
 import {postBySlugQuery, postSlugsQuery} from '@/sanity/lib/queries'
@@ -43,10 +46,16 @@ export async function generateMetadata({
   const {slug} = await params
   const post = await client.fetch<PostDetail | null>(postBySlugQuery, {slug})
   if (!post) return {}
-  return {
-    title: `${post.title} — Klein Wealth Management`,
-    description: post.excerpt,
-  }
+  return pageMetadata({
+    title: `${post.title} | Klein Wealth`,
+    description: post.excerpt && shorten(post.excerpt),
+    path: `/insights/${slug}`,
+    article: {publishedTime: post.publishedAt, image: sharingImage(post)},
+  })
+}
+
+function sharingImage(post: PostDetail) {
+  return post.mainImage && urlFor(post.mainImage).width(1200).height(630).format('jpg').url()
 }
 
 export default async function PostPage({
@@ -65,7 +74,14 @@ export default async function PostPage({
   return (
     <div className="min-h-screen bg-background">
       <SiteHeader />
-      <main>
+      <main id="main">
+        <JsonLd data={articleSchema({...post, image: sharingImage(post)})} />
+        <JsonLd
+          data={breadcrumbSchema([
+            {name: 'Insights', path: '/insights'},
+            {name: post.title, path: `/insights/${post.slug}`},
+          ])}
+        />
         <article>
           <PostHeader post={post} />
           {post.mainImage && <FeaturedImage image={post.mainImage} />}
@@ -78,22 +94,22 @@ export default async function PostPage({
   )
 }
 
-function formatDate(iso: string) {
-  return new Date(iso).toLocaleDateString('en-US', {
-    month: 'short',
-    day: 'numeric',
-    year: 'numeric',
-  })
-}
-
 function PostHeader({post}: {post: PostDetail}) {
   return (
     <header className="pt-10 lg:pt-14 pb-6 lg:pb-8">
       <div className="mx-auto max-w-3xl px-6 lg:px-8">
-        <time className="font-mono text-muted-foreground text-xs tracking-wider block mb-4">
-          {formatDate(post.publishedAt)}
-        </time>
-        <h1 className="font-serif font-light text-3xl lg:text-5xl text-ink leading-[1.15] tracking-[0.01em] mb-6">
+        <p className="mb-4 text-sm text-muted-foreground">
+          By{' '}
+          <Link
+            href="/about"
+            className="font-semibold text-accent underline-offset-4 hover:underline"
+          >
+            Bryan Klein, CFP®
+          </Link>
+          <span aria-hidden="true"> · </span>
+          <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
+        </p>
+        <h1 className="font-serif font-light text-4xl lg:text-[3.5rem] text-ink leading-[1.1] tracking-[-0.03em] mb-6">
           {post.title}
         </h1>
         {post.excerpt && (
@@ -124,13 +140,23 @@ function FeaturedImage({image}: {image: SanityImage}) {
   )
 }
 
+// Articles written with only "Heading 3" would skip a level under the title,
+// which confuses screen readers and search engines, so move them up one.
+function fixHeadingLevels(body: unknown[]) {
+  const blocks = body as {style?: string}[]
+  if (blocks.some((block) => block.style === 'h2')) return blocks
+  return blocks.map((block) =>
+    block.style === 'h3' ? {...block, style: 'h2'} : block,
+  )
+}
+
 function PostBody({body}: {body?: unknown[]}) {
   if (!body || body.length === 0) return null
   return (
     <div className="mx-auto max-w-3xl px-6 lg:px-8 pb-14 lg:pb-20">
       <div className="text-foreground/85 text-lg leading-relaxed">
         <PortableText
-          value={body as Parameters<typeof PortableText>[0]['value']}
+          value={fixHeadingLevels(body) as Parameters<typeof PortableText>[0]['value']}
           components={portableTextComponents}
         />
       </div>
@@ -202,7 +228,7 @@ const portableTextComponents: PortableTextComponents = {
         <figure className="my-8 -mx-6 lg:mx-0">
           <div className="relative aspect-video w-full">
             <iframe
-              src={`https://www.youtube.com/embed/${videoId}`}
+              src={`https://www.youtube-nocookie.com/embed/${videoId}`}
               title={value.caption || 'YouTube video'}
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
               allowFullScreen

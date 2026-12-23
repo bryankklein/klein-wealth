@@ -1,29 +1,26 @@
 import type { Metadata } from "next";
-import { Source_Serif_4, Inter, JetBrains_Mono } from "next/font/google";
+import { Newsreader, DM_Sans } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
+import { SITE_URL } from "@/lib/seo";
 import "./globals.css";
 
-const sourceSerif = Source_Serif_4({
-  variable: "--font-source-serif",
+// Headings use regular weight only, per the brand guide.
+const newsreader = Newsreader({
+  variable: "--font-newsreader",
   subsets: ["latin"],
-  weight: ["300", "400"],
+  weight: ["400"],
   display: "swap",
 });
 
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains-mono",
+const dmSans = DM_Sans({
+  variable: "--font-dm-sans",
   subsets: ["latin"],
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Klein Wealth Management — Wealth, on your terms.",
+  metadataBase: new URL(SITE_URL),
+  title: "Klein Wealth Management | Your wealth. Your life.",
   description:
     "Independent registered investment advisor. CFP® professional with 20+ years of experience providing personalized financial planning and fiduciary wealth management.",
 };
@@ -36,7 +33,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${sourceSerif.variable} ${inter.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      className={`${newsreader.variable} ${dmSans.variable} h-full antialiased`}
     >
       <body className="min-h-full bg-background text-foreground">
         {children}

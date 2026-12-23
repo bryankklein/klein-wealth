@@ -2,49 +2,53 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
+import { navItems } from "./nav-items";
 
-const navItems = [
-  { label: "Team", href: "/team" },
-  { label: "Services", href: "/services" },
-  { label: "Insights", href: "/insights" },
-  { label: "Contact", href: "/contact" },
-];
+function isCurrent(pathname: string, href: string) {
+  return href === "/" ? pathname === "/" : pathname.startsWith(href);
+}
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
 
   return (
-    <header className="sticky top-0 z-50 bg-background border-b border-border/50">
-      <nav className="mx-auto max-w-7xl px-6 lg:px-8">
-        <div className="flex h-16 items-center justify-between">
-          <Link
-            href="/"
-            className="flex items-center gap-3"
-            onClick={() => setOpen(false)}
-          >
-            <div className="relative w-12 h-12 flex-shrink-0">
-              <Image
-                src="/images/kwm-logo.png"
-                alt=""
-                fill
-                className="object-contain"
-                sizes="48px"
-                priority
-              />
-            </div>
-            <span className="text-xs font-sans tracking-[0.2em] text-ink uppercase">
-              Klein Wealth Management
-            </span>
+    <header className="sticky top-0 z-50 bg-background border-b border-border">
+      <a
+        href="#main"
+        className="sr-only bg-navy px-5 py-3 text-white focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50"
+      >
+        Skip to main content
+      </a>
+      <nav
+        aria-label="Main navigation"
+        className="mx-auto max-w-7xl px-6 lg:px-8"
+      >
+        <div className="flex h-20 items-center justify-between gap-6">
+          <Link href="/" className="shrink-0" onClick={() => setOpen(false)}>
+            <Image
+              src="/images/klein-wealth-logo.png"
+              alt="Klein Wealth Management home"
+              width={900}
+              height={291}
+              sizes="160px"
+              className="h-auto w-36 lg:w-40"
+              priority
+            />
           </Link>
 
-          <div className="hidden md:flex items-center gap-2">
-            <ul className="flex items-center gap-2">
+          <div className="hidden lg:flex items-center gap-8">
+            <ul className="flex items-center gap-8">
               {navItems.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="text-sm text-foreground hover:text-ink hover:bg-muted px-3 py-2 transition-colors"
+                    aria-current={
+                      isCurrent(pathname, item.href) ? "page" : undefined
+                    }
+                    className="border-b border-transparent pb-1 text-sm font-medium text-ink transition-colors hover:text-accent aria-[current=page]:border-gold"
                   >
                     {item.label}
                   </Link>
@@ -52,54 +56,47 @@ export function SiteHeader() {
               ))}
             </ul>
             <Link
-              href="/client-login"
-              className="text-sm text-ink border border-ink px-4 py-2 ml-2 hover:bg-ink hover:text-background transition-colors"
+              href="/contact"
+              className="inline-flex min-h-12 items-center border border-navy bg-navy px-6 text-sm font-medium text-white transition-colors hover:border-accent hover:bg-accent"
             >
-              Client Login
+              Schedule a Meeting
             </Link>
           </div>
 
           <button
             type="button"
-            className="md:hidden text-foreground"
+            className="-mr-2 p-2 text-ink lg:hidden"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             aria-controls="mobile-nav"
             onClick={() => setOpen((v) => !v)}
           >
             <svg
-              className="w-5 h-5"
+              className="h-6 w-6"
               fill="none"
               stroke="currentColor"
+              strokeLinecap="round"
+              strokeWidth={1.5}
               viewBox="0 0 24 24"
               aria-hidden="true"
             >
-              {open ? (
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={1}
-                  d="M6 6l12 12M6 18L18 6"
-                />
-              ) : (
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={1}
-                  d="M4 6h16M4 12h16M4 18h16"
-                />
-              )}
+              <path
+                d={open ? "M6 6l12 12M6 18L18 6" : "M4 6h16M4 12h16M4 18h16"}
+              />
             </svg>
           </button>
         </div>
 
         {open && (
-          <ul id="mobile-nav" className="md:hidden pb-6 pt-2 space-y-1">
+          <ul id="mobile-nav" className="space-y-1 pb-6 lg:hidden">
             {navItems.map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  className="block text-base text-foreground hover:text-ink hover:bg-muted px-3 py-3 transition-colors"
+                  aria-current={
+                    isCurrent(pathname, item.href) ? "page" : undefined
+                  }
+                  className="block border-l-2 border-transparent px-3 py-3 text-base text-ink transition-colors hover:bg-muted aria-[current=page]:border-gold"
                   onClick={() => setOpen(false)}
                 >
                   {item.label}
@@ -108,11 +105,11 @@ export function SiteHeader() {
             ))}
             <li className="pt-2">
               <Link
-                href="/client-login"
-                className="block text-base text-ink border border-ink px-3 py-3 hover:bg-ink hover:text-background transition-colors text-center"
+                href="/contact"
+                className="block bg-navy px-3 py-3 text-center text-base font-medium text-white transition-colors hover:bg-accent"
                 onClick={() => setOpen(false)}
               >
-                Client Login
+                Schedule a Meeting
               </Link>
             </li>
           </ul>

@@ -1,12 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
+import { navItems } from "./nav-items";
 
-const navItems = [
-  { label: "Team", href: "/team" },
-  { label: "Services", href: "/services" },
-  { label: "Insights", href: "/insights" },
-  { label: "Contact", href: "/contact" },
-];
+const footerNavItems = [...navItems, { label: "Contact", href: "/contact" }];
 
 const complianceItems = [
   { label: "Disclosures", href: "/disclosures", external: false },
@@ -15,31 +11,30 @@ const complianceItems = [
     href: "https://www.cfp.net/verify-a-cfp-professional",
     external: true,
   },
-  { label: "Form ADV", href: "/disclosures#adv", external: false },
-  { label: "Privacy Policy", href: "/disclosures#privacy", external: false },
+  { label: "Form ADV", href: "/form-adv", external: false },
+  { label: "Privacy Policy", href: "/privacy-policy", external: false },
 ];
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-border/50 py-10 lg:py-14">
+    <footer className="border-t border-border bg-linen pt-10 pb-6 lg:pt-14">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
-        <div className="grid md:grid-cols-3 gap-12 lg:gap-16">
-          <div>
-            <div className="relative w-12 h-12 mb-4">
+        <div className="grid gap-10 sm:grid-cols-2 md:grid-cols-[1.6fr_0.7fr_0.8fr] lg:gap-16">
+          <div className="max-w-md sm:col-span-2 md:col-span-1">
+            <Link href="/" className="mb-5 inline-block">
               <Image
-                src="/images/kwm-logo.png"
-                alt="Klein Wealth Management"
-                fill
-                className="object-contain object-left"
-                sizes="48px"
+                src="/images/klein-wealth-logo.png"
+                alt="Klein Wealth Management home"
+                width={900}
+                height={291}
+                sizes="176px"
+                className="h-auto w-44"
               />
-            </div>
-            <p className="text-xs font-sans tracking-[0.2em] text-ink uppercase mb-4">
-              Klein Wealth Management
-            </p>
-            <p className="text-foreground/70 text-sm leading-relaxed mb-6">
+            </Link>
+            <p className="text-foreground text-sm leading-relaxed mb-6">
               Independent fiduciary advice for those who value clarity,
-              integrity, and a long-term perspective.
+              integrity, and a long-term perspective. Based in St. Johns,
+              Florida, near Jacksonville, and meeting in person or virtually.
             </p>
             <p className="text-muted-foreground text-xs leading-relaxed">
               Klein Wealth Management is a registered investment advisor.
@@ -51,15 +46,15 @@ export function SiteFooter() {
           </div>
 
           <div>
-            <p className="text-xs tracking-[0.1em] text-muted-foreground uppercase mb-4">
+            <p className="text-xs font-semibold tracking-[0.12em] text-accent uppercase mb-4">
               Navigate
             </p>
             <ul className="space-y-3">
-              {navItems.map((item) => (
+              {footerNavItems.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="text-sm text-foreground/80 hover:text-accent transition-colors"
+                    className="text-sm text-foreground hover:text-accent transition-colors"
                   >
                     {item.label}
                   </Link>
@@ -69,7 +64,7 @@ export function SiteFooter() {
           </div>
 
           <div>
-            <p className="text-xs tracking-[0.1em] text-muted-foreground uppercase mb-4">
+            <p className="text-xs font-semibold tracking-[0.12em] text-accent uppercase mb-4">
               Compliance
             </p>
             <ul className="space-y-3">
@@ -80,7 +75,7 @@ export function SiteFooter() {
                       href={item.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-sm text-foreground/80 hover:text-accent transition-colors inline-flex items-center"
+                      className="text-sm text-foreground hover:text-accent transition-colors inline-flex items-center"
                     >
                       {item.label}
                       <span className="ml-1 text-xs" aria-hidden="true">
@@ -90,7 +85,7 @@ export function SiteFooter() {
                   ) : (
                     <Link
                       href={item.href}
-                      className="text-sm text-foreground/80 hover:text-accent transition-colors"
+                      className="text-sm text-foreground hover:text-accent transition-colors"
                     >
                       {item.label}
                     </Link>
@@ -101,10 +96,22 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-10 pt-6 border-t border-border/30">
-          <p className="text-muted-foreground text-xs">
-            © {new Date().getFullYear()} Klein Wealth Management. All rights
-            reserved.
+        <div className="mt-10 flex flex-col gap-2 border-t border-border pt-6 text-xs text-muted-foreground sm:flex-row sm:justify-between">
+          <p>
+            © {new Date().getFullYear()} Klein Wealth Management, LLC. All
+            rights reserved.
+          </p>
+          <p>
+            Website designed and maintained by{" "}
+            <a
+              href="https://www.leahkleinmarketing.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold underline underline-offset-4 hover:text-accent"
+            >
+              Klein Marketing
+            </a>
+            .
           </p>
         </div>
       </div>

@@ -1,18 +1,19 @@
 import type {MetadataRoute} from 'next'
 import {client} from '@/sanity/lib/client'
+import {SITE_URL} from '@/lib/seo'
 import {postsListQuery} from '@/sanity/lib/queries'
 
 export const revalidate = 60
 
-const SITE_URL = 'https://www.klein-wealth.com'
-
 const staticPaths = [
   '',
-  '/team',
+  '/about',
   '/services',
   '/insights',
   '/contact',
   '/disclosures',
+  '/form-adv',
+  '/privacy-policy',
   '/client-login',
 ]
 

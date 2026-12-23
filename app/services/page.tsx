@@ -1,24 +1,133 @@
-import type { Metadata } from "next";
-import Image from "next/image";
-import Link from "next/link";
+import { ClosingCta } from "@/components/closing-cta";
+import { PageHero } from "@/components/page-hero";
+import { SectionIntro } from "@/components/section-intro";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { JsonLd } from "@/components/json-ld";
+import { breadcrumbSchema, pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Services — Klein Wealth Management",
+export const metadata = pageMetadata({
+  title: "Retirement Planning & Investment Management | Klein Wealth",
   description:
-    "Fee-only fiduciary financial planning, investment management, retirement income planning, and tax-aware strategies. How we work and what you receive.",
-};
+    "Fee-only financial planning, retirement planning, investment management and tax-aware strategies from an independent fiduciary in St. Johns, Florida.",
+  path: "/services",
+});
+
+const services = [
+  {
+    id: "financial-planning",
+    title: "Comprehensive Financial Planning",
+    summary:
+      "A personalized written plan for your finances today and the future you envision.",
+    details: [
+      "Cash flow and retirement projections",
+      "Investment allocation and financial goals",
+      "Tax strategy, insurance and estate considerations",
+      "Annual review and updates as life changes",
+    ],
+  },
+  {
+    id: "investment-management",
+    title: "Investment Management",
+    summary:
+      "Disciplined portfolio management guided by your plan, not short-term market noise.",
+    details: [
+      "Discretionary portfolio management and allocation",
+      "Emphasis on low-cost, tax-efficient strategies",
+      "Disciplined rebalancing and quarterly reviews",
+      "Independent custody at Charles Schwab",
+    ],
+  },
+  {
+    id: "retirement-income",
+    title: "Retirement Income Planning",
+    summary:
+      "A strategy to help translate your accumulated savings into sustainable retirement income.",
+    details: [
+      "Retirement timing, expenses and income needs",
+      "Social Security considerations",
+      "Withdrawal sequencing across taxable and tax-deferred accounts",
+      "Healthcare costs and longevity planning",
+    ],
+  },
+  {
+    id: "tax-aware",
+    title: "Tax-Aware Strategies",
+    summary:
+      "Thoughtful tax considerations integrated into your investment and financial decisions.",
+    details: [
+      "Coordination with your CPA",
+      "Asset location and tax-loss harvesting",
+      "Roth conversion considerations",
+      "Charitable giving and major financial transitions",
+    ],
+  },
+];
+
+const steps = [
+  {
+    title: "Listen",
+    body: "We begin with a conversation about your goals, family, obligations and priorities before we make recommendations.",
+  },
+  {
+    title: "Plan",
+    body: "We create a written financial strategy that accounts for life’s transitions, including retirement, business sales and family responsibilities.",
+  },
+  {
+    title: "Steward",
+    body: "We manage your investments, review your plan regularly and coordinate with your other advisors as your needs evolve.",
+  },
+];
+
+const deliverables = [
+  {
+    title: "A written financial plan",
+    body: "Goals, projections, allocation, taxes and recommendations reviewed annually.",
+  },
+  {
+    title: "Quarterly portfolio reviews",
+    body: "Performance, allocation changes and rebalancing activity reported each quarter.",
+  },
+  {
+    title: "Annual planning meeting",
+    body: "A dedicated review of your plan, assumptions, goals and life changes.",
+  },
+  {
+    title: "Coordination with professionals",
+    body: "We work with your CPA, attorney and other advisors so your financial decisions align.",
+  },
+  {
+    title: "Direct access",
+    body: "Calls, emails and meetings as needed, without service tiers or junior-associate barriers.",
+  },
+  {
+    title: "Independent custody",
+    body: "Your assets are held at Charles Schwab; we manage them on your behalf without taking possession of them.",
+  },
+];
 
 export default function ServicesPage() {
   return (
     <div className="min-h-screen bg-background">
       <SiteHeader />
-      <main>
-        <PageIntro />
+      <main id="main">
+        <JsonLd
+          data={breadcrumbSchema([{ name: "Services", path: "/services" }])}
+        />
+        <PageHero
+          eyebrow="Our Services"
+          title={
+            <>
+              Wealth, thoughtfully
+              <br />
+              managed.
+            </>
+          }
+          intro="Financial planning and investment management built around your life, your priorities and your long-term goals."
+        />
+        <WhatWeOffer />
         <Approach />
         <Process />
-        <ServicePillars />
         <Deliverables />
         <ClosingCta />
       </main>
@@ -27,25 +136,45 @@ export default function ServicesPage() {
   );
 }
 
-function PageIntro() {
+function WhatWeOffer() {
   return (
-    <section className="pt-6 lg:pt-8 pb-4 lg:pb-6">
+    <section className="py-12 lg:py-20">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
-        <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-          <div className="lg:col-span-7">
-            <p className="text-accent text-xs tracking-[0.15em] uppercase mb-4">
-              What we do
-            </p>
-            <h1 className="font-serif font-light text-4xl lg:text-5xl text-ink leading-[1.15] tracking-[0.01em] mb-6">
-              Services
-            </h1>
-            <p className="text-foreground/80 leading-relaxed text-[15px]">
-              Wealth management is more than picking investments. It is a
-              process of understanding what matters to you, building a plan
-              that adapts as your life evolves, and stewarding your assets
-              with discipline over decades.
-            </p>
-          </div>
+        <SectionIntro
+          eyebrow="What We Offer"
+          title="One plan. Every piece."
+          intro="Comprehensive, coordinated guidance for the financial decisions that matter most."
+        />
+        <div className="grid border-t border-gold md:grid-cols-2 md:gap-x-13">
+          {services.map((service) => (
+            <details
+              key={service.id}
+              id={service.id}
+              className="group scroll-mt-24 border-b border-gold py-7"
+            >
+              <summary className="relative block cursor-pointer list-none pr-12 [&::-webkit-details-marker]:hidden">
+                <h3 className="font-serif text-[1.7rem] leading-tight tracking-[-0.02em] text-ink transition-colors group-hover:text-accent lg:text-4xl">
+                  {service.title}
+                </h3>
+                <p className="mt-3 max-w-md">{service.summary}</p>
+                <span className="mt-3 inline-block text-[13px] font-semibold text-accent group-open:hidden">
+                  Explore service
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="absolute top-0 right-1 text-3xl leading-tight font-light text-slate"
+                >
+                  <span className="group-open:hidden">+</span>
+                  <span className="hidden group-open:inline">−</span>
+                </span>
+              </summary>
+              <ul className="mt-5 list-disc space-y-2 border-l-2 border-gold bg-white py-4 pr-5 pl-10">
+                {service.details.map((detail) => (
+                  <li key={detail}>{detail}</li>
+                ))}
+              </ul>
+            </details>
+          ))}
         </div>
       </div>
     </section>
@@ -54,33 +183,39 @@ function PageIntro() {
 
 function Approach() {
   return (
-    <section className="py-6 lg:py-8 border-t border-border/50">
-      <div className="mx-auto max-w-7xl px-6 lg:px-8">
-        <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-          <div className="lg:col-span-4">
-            <p className="text-accent text-xs tracking-[0.15em] uppercase mb-3">
-              Our Approach
-            </p>
-            <h2 className="font-serif font-light text-2xl lg:text-3xl text-ink leading-[1.2] tracking-[0.015em]">
-              Fee-only, no commissions
-            </h2>
-          </div>
-
-          <div className="lg:col-span-8 space-y-4 text-foreground/80 leading-relaxed text-[15px]">
-            <p>
-              As a fee-only fiduciary, our compensation comes directly from
-              the clients we serve — not from product manufacturers,
-              brokerages, or insurance companies. That structural alignment
-              lets us offer advice that is, by design, free of the conflicts
-              of interest that drive much of the financial services industry.
-            </p>
-            <p>
-              Transparency is built in. You will always know what you are
-              paying, what you are receiving, and why we are making the
-              recommendations we make. No hidden fees. No revenue-sharing
-              arrangements. No products to push.
-            </p>
-          </div>
+    <section className="border-y border-border bg-linen py-12 lg:py-16">
+      <div className="mx-auto grid max-w-7xl gap-6 px-6 md:grid-cols-[1fr_1.1fr] md:items-center md:gap-15 lg:px-8">
+        <div>
+          <p className="mb-4 text-xs font-semibold tracking-[0.16em] text-accent uppercase">
+            Our Approach
+          </p>
+          <h2 className="font-serif text-4xl leading-[1.1] tracking-[-0.03em] text-ink lg:text-[3.5rem]">
+            Fee-only.
+            <br />
+            No commissions.
+          </h2>
+        </div>
+        <div>
+          <p className="max-w-xl text-[17px] leading-relaxed">
+            Our compensation comes directly from the clients we serve, not from
+            product manufacturers, brokerages or insurers. We focus on your best
+            interests and explain what you pay, what you receive and why we
+            recommend each strategy.
+          </p>
+          <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold text-accent">
+            {[
+              "Transparent fees",
+              "No revenue sharing",
+              "No products to push",
+            ].map((item) => (
+              <li
+                key={item}
+                className="flex items-center gap-2 before:h-1.5 before:w-1.5 before:rounded-full before:bg-gold"
+              >
+                {item}
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>
@@ -88,234 +223,50 @@ function Approach() {
 }
 
 function Process() {
-  const steps = [
-    {
-      number: "01",
-      title: "Listen",
-      image: "/images/listen.jpg",
-      alt: "Two people in thoughtful conversation",
-      paragraphs: [
-        "We begin every relationship with a conversation, not a pitch. Before we look at numbers, we want to understand the life behind them — your work, your family, your obligations, the people and causes you care about, and the things you want to be different ten or thirty years from now.",
-        "This is the work most often skipped in our industry. Done well, it shapes every recommendation that follows. Done poorly, it leaves clients with portfolios that are technically optimized for goals they never actually had.",
-      ],
-    },
-    {
-      number: "02",
-      title: "Plan",
-      image: "/images/plan.jpg",
-      alt: "Documents and pen on a desk",
-      paragraphs: [
-        "From those conversations, we build a comprehensive financial plan that addresses cash flow, retirement timing, investment allocation, tax strategy, insurance, and estate considerations. The plan is a working document — concrete enough to act on today, flexible enough to evolve as your circumstances change.",
-        "We are particularly attentive to the inflection points: the years before retirement, the early years of drawing down savings, the transitions that come with selling a business or supporting an aging parent. These are the moments where careful planning earns its keep many times over.",
-      ],
-    },
-    {
-      number: "03",
-      title: "Steward",
-      image: "/images/steward.jpg",
-      alt: "Hands carefully tending to details",
-      paragraphs: [
-        "With your plan in place, we manage your investments and check in regularly. Markets move, tax law changes, life shifts. Our job is to make the small adjustments that keep your strategy on course — and to know when to do nothing, which is often the most valuable thing we can do.",
-        "You will hear from us with quarterly reviews, an annual planning meeting, and as often as life requires in between. We work closely with your accountant, attorney, and other professionals so the pieces of your financial life work together rather than against each other.",
-      ],
-    },
-  ];
-
   return (
-    <section className="pt-6 lg:pt-8 pb-10 lg:pb-14 border-t border-border/50">
+    <section className="bg-white py-12 lg:py-20">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
-        <div className="mb-12 lg:mb-16 max-w-2xl">
-          <p className="text-accent text-xs tracking-[0.15em] uppercase mb-3">
-            Our Process
-          </p>
-          <h2 className="font-serif font-light text-3xl lg:text-4xl text-ink leading-[1.2] tracking-[0.015em] mb-4">
-            How we work together
-          </h2>
-          <p className="text-foreground/80 leading-relaxed text-[15px]">
-            Three commitments — listening carefully before recommending
-            anything, building plans that adapt as life changes, and
-            stewarding your wealth with care for the long term.
-          </p>
-        </div>
-
-        <div className="space-y-12 lg:space-y-16">
+        <SectionIntro
+          eyebrow="Our Process"
+          title="How we work together."
+          intro="We start with your life, build a flexible plan and stay by your side as circumstances change."
+        />
+        <ol className="grid divide-y divide-gold border-t border-gold md:grid-cols-3 md:divide-x md:divide-y-0 md:pt-8">
           {steps.map((step) => (
-            <div
-              key={step.number}
-              className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start"
+            <li
+              key={step.title}
+              className="py-6 md:px-6 md:py-0 md:first:pl-0 md:last:pr-0 lg:px-8"
             >
-              <div className="lg:col-span-5">
-                <div className="relative aspect-[4/3] w-full">
-                  <Image
-                    src={step.image}
-                    alt={step.alt}
-                    fill
-                    className="object-cover"
-                    sizes="(min-width: 1024px) 41vw, 100vw"
-                  />
-                </div>
-              </div>
-
-              <div className="lg:col-span-7">
-                <span className="font-mono text-accent text-sm tracking-wider mb-3 block">
-                  {step.number}
-                </span>
-                <h3 className="font-serif font-light text-2xl lg:text-3xl text-ink mb-6 tracking-[0.01em]">
-                  {step.title}
-                </h3>
-                <div className="space-y-4 text-foreground/80 leading-relaxed text-[15px]">
-                  {step.paragraphs.map((para, i) => (
-                    <p key={i}>{para}</p>
-                  ))}
-                </div>
-              </div>
-            </div>
+              <h3 className="mb-3 font-serif text-3xl tracking-[-0.025em] text-ink lg:text-5xl">
+                {step.title}
+              </h3>
+              <p className="leading-relaxed">{step.body}</p>
+            </li>
           ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function ServicePillars() {
-  const services = [
-    {
-      number: "01",
-      title: "Comprehensive Financial Planning",
-      body: "We build a written plan that addresses every meaningful piece of your financial life — cash flow, retirement projections, tax-aware investment strategy, insurance, estate considerations, and the goals that drive all of it. The plan is reviewed annually and updated as your circumstances evolve.",
-    },
-    {
-      number: "02",
-      title: "Investment Management",
-      body: "We manage portfolios on a discretionary basis, with allocation decisions driven by your plan rather than by market commentary or short-term forecasts. We favor low-cost, tax-efficient strategies and rebalance with discipline rather than emotion. Custody of your assets is held at Charles Schwab; we never take possession of the money directly.",
-    },
-    {
-      number: "03",
-      title: "Retirement Income Planning",
-      body: "The transition from accumulating wealth to drawing it down requires a different set of decisions: when to take Social Security, how to sequence withdrawals across taxable and tax-deferred accounts, how to plan for healthcare, and how to think about longevity. We help you build a strategy that holds up across decades, not just calendar years.",
-    },
-    {
-      number: "04",
-      title: "Tax-Aware Strategies",
-      body: "Taxes are one of the largest controllable costs in a long-term investment plan. We coordinate with your CPA on asset location, tax-loss harvesting, Roth conversion strategy, charitable giving, and the tax implications of every major financial decision. Small efficiencies, applied consistently, compound into meaningful outcomes.",
-    },
-  ];
-
-  return (
-    <section className="pt-6 lg:pt-8 pb-10 lg:pb-14 border-t border-border/50">
-      <div className="mx-auto max-w-7xl px-6 lg:px-8">
-        <div className="mb-8 lg:mb-10">
-          <p className="text-accent text-xs tracking-[0.15em] uppercase mb-3">
-            Services
-          </p>
-          <h2 className="font-serif font-light text-3xl lg:text-4xl text-ink leading-[1.2] tracking-[0.015em]">
-            What we offer
-          </h2>
-        </div>
-
-        <div className="space-y-12 lg:space-y-16">
-          {services.map((service) => (
-            <div
-              key={service.number}
-              className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start"
-            >
-              <div className="lg:col-span-4">
-                <span className="font-mono text-accent text-sm tracking-wider mb-3 block">
-                  {service.number}
-                </span>
-                <h3 className="font-serif font-light text-2xl lg:text-3xl text-ink tracking-[0.01em]">
-                  {service.title}
-                </h3>
-              </div>
-
-              <div className="lg:col-span-8 lg:mt-8 text-foreground/80 leading-relaxed text-[15px]">
-                <p>{service.body}</p>
-              </div>
-            </div>
-          ))}
-        </div>
+        </ol>
       </div>
     </section>
   );
 }
 
 function Deliverables() {
-  const items = [
-    {
-      title: "A written financial plan",
-      body: "A comprehensive document covering goals, projections, allocation, taxes, and recommendations — reviewed annually and updated as life changes.",
-    },
-    {
-      title: "Quarterly portfolio reviews",
-      body: "Reports summarizing performance, allocation drift, and any rebalancing actions taken on your behalf during the period.",
-    },
-    {
-      title: "Annual planning meeting",
-      body: "A focused conversation each year to revisit the plan, update assumptions, and adjust to whatever the year has brought.",
-    },
-    {
-      title: "Coordination with your professionals",
-      body: "We work directly with your CPA, attorney, and other advisors so your financial decisions are made in concert rather than in silos.",
-    },
-    {
-      title: "Direct access",
-      body: "Calls, emails, or in-person meetings as life requires — not gated behind a service tier or a junior associate.",
-    },
-    {
-      title: "Independent custody at Charles Schwab",
-      body: "Your assets are held by an independent custodian. We have authority to manage them on your behalf, never to move them.",
-    },
-  ];
-
   return (
-    <section className="py-10 lg:py-14 border-t border-border/50">
+    <section className="py-12 lg:py-20">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
-        <div className="mb-12 lg:mb-16 max-w-2xl">
-          <p className="text-accent text-xs tracking-[0.15em] uppercase mb-3">
-            What you receive
-          </p>
-          <h2 className="font-serif font-light text-3xl lg:text-4xl text-ink leading-[1.2] tracking-[0.015em] mb-4">
-            Deliverables
-          </h2>
-          <p className="text-foreground/80 leading-relaxed text-[15px]">
-            Working with us means tangible outputs — not just conversations.
-          </p>
-        </div>
-
-        <div className="grid md:grid-cols-2 gap-x-8 gap-y-10 lg:gap-x-12 lg:gap-y-12">
-          {items.map((item) => (
-            <div key={item.title}>
-              <h3 className="font-serif font-light text-xl lg:text-2xl text-ink mb-3 tracking-[0.005em]">
+        <SectionIntro
+          eyebrow="What You Receive"
+          title="Clarity at every step."
+          intro="Practical deliverables and ongoing access, not just conversations."
+        />
+        <div className="grid border-t border-gold sm:grid-cols-2 sm:gap-x-8 lg:grid-cols-3">
+          {deliverables.map((item) => (
+            <article key={item.title} className="border-b border-gold py-6">
+              <h3 className="mb-2 font-serif text-[1.65rem] leading-tight tracking-[-0.02em] text-ink">
                 {item.title}
               </h3>
-              <p className="text-foreground/80 leading-relaxed text-[15px]">
-                {item.body}
-              </p>
-            </div>
+              <p>{item.body}</p>
+            </article>
           ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function ClosingCta() {
-  return (
-    <section className="py-6 lg:py-8 border-t border-border/50">
-      <div className="mx-auto max-w-7xl px-6 lg:px-8">
-        <div className="max-w-2xl mx-auto text-center">
-          <p className="font-serif font-light text-2xl lg:text-3xl text-ink leading-[1.2] tracking-[0.015em] mb-6">
-            Wealth, on your terms.
-          </p>
-          <Link
-            href="/contact"
-            className="inline-flex items-center text-accent hover:text-ink transition-colors text-sm tracking-wide group"
-          >
-            Schedule a conversation
-            <span className="ml-2 group-hover:translate-x-1 transition-transform">
-              →
-            </span>
-          </Link>
         </div>
       </div>
     </section>

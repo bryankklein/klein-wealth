@@ -1,16 +1,31 @@
 @import "tailwindcss";
 
 :root {
-  --background: #FAF7F2;
-  --foreground: #222222;
-  --ink: #0F0F0F;
-  --accent: #5C7B8A;
-  --muted: #F0EDE8;
-  --muted-foreground: #666666;
-  --border: #E5E2DD;
+  /* Klein Wealth brand palette */
+  --navy: #111E2E;
+  --slate: #587F9E;
+  --gold: #BDA36B;
+  --ivory: #F8F6F0;
+  --linen: #EDE8DD;
+
+  /* Roles used across the site */
+  --background: var(--ivory);
+  --foreground: #24313F;
+  --ink: var(--navy);
+  /* Slate, darkened so small link text stays readable on ivory and linen */
+  --accent: #365D79;
+  --muted: var(--linen);
+  --muted-foreground: #4A5B6A;
+  --border: #D9CFBD;
 }
 
 @theme inline {
+  --color-navy: var(--navy);
+  --color-slate: var(--slate);
+  --color-gold: var(--gold);
+  --color-ivory: var(--ivory);
+  --color-linen: var(--linen);
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-ink: var(--ink);
@@ -19,9 +34,8 @@
   --color-muted-foreground: var(--muted-foreground);
   --color-border: var(--border);
 
-  --font-sans: var(--font-inter);
-  --font-serif: var(--font-source-serif);
-  --font-mono: var(--font-jetbrains-mono);
+  --font-sans: var(--font-dm-sans);
+  --font-serif: var(--font-newsreader);
 
   --radius-sm: 0;
   --radius-md: 0;
@@ -33,4 +47,9 @@ body {
   background-color: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+:focus-visible {
+  outline: 2px solid var(--slate);
+  outline-offset: 3px;
 }

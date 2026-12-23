@@ -14,6 +14,8 @@ export type ContactFormState = {
   errors?: Partial<
     Record<'name' | 'email' | 'topic' | 'message', string>
   >
+  /** What the visitor typed, sent back after a problem so the form keeps it. */
+  values?: Record<'name' | 'email' | 'phone' | 'topic' | 'message', string>
 }
 
 export async function submitContactForm(
@@ -32,6 +34,8 @@ export async function submitContactForm(
   const topic = String(formData.get('topic') ?? '').trim()
   const message = String(formData.get('message') ?? '').trim()
 
+  const values = {name, email, phone, topic, message}
+
   const errors: NonNullable<ContactFormState['errors']> = {}
   if (!name) errors.name = 'Required'
   if (!email) errors.email = 'Required'
@@ -44,6 +48,7 @@ export async function submitContactForm(
     return {
       status: 'error',
       errors,
+      values,
       message: 'Please correct the highlighted fields.',
     }
   }
@@ -75,6 +80,7 @@ export async function submitContactForm(
       console.error('Resend error:', result.error)
       return {
         status: 'error',
+        values,
         message: `Something went wrong sending your message. Please email ${INBOX} directly.`,
       }
     }
@@ -84,6 +90,7 @@ export async function submitContactForm(
     console.error('Contact form error:', e)
     return {
       status: 'error',
+      values,
       message: `Something went wrong sending your message. Please email ${INBOX} directly.`,
     }
   }
