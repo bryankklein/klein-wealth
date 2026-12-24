@@ -32,7 +32,7 @@ export default function ContactPage() {
               {/* On phones this moves below the form. */}
               <DirectContact />
               <div className="min-w-0 px-6 py-8 md:p-8 lg:px-13 lg:py-11">
-                <h2 className="mb-3 font-serif text-4xl leading-[1.12] tracking-[-0.03em] text-ink lg:text-5xl">
+                <h2 className="mb-3 font-serif text-3xl leading-[1.12] tracking-[-0.03em] text-ink lg:text-[2.5rem]">
                   Start a conversation.
                 </h2>
                 <p className="mb-6">
@@ -53,7 +53,7 @@ export default function ContactPage() {
 function DirectContact() {
   return (
     <div className="order-last min-w-0 bg-linen px-6 py-8 md:order-first md:p-8 lg:px-11 lg:py-11">
-      <h2 className="mb-3 font-serif text-4xl leading-[1.12] tracking-[-0.03em] text-ink lg:text-5xl">
+      <h2 className="mb-3 font-serif text-3xl leading-[1.12] tracking-[-0.03em] text-ink lg:text-[2.5rem]">
         Get in touch.
       </h2>
       <p>

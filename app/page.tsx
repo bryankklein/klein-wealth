@@ -28,7 +28,7 @@ type RecentPost = {
 };
 
 const sectionHeading =
-  "font-serif text-4xl leading-[1.08] tracking-[-0.035em] text-ink lg:text-6xl";
+  "font-serif text-[2rem] leading-[1.1] tracking-[-0.03em] text-ink lg:text-5xl";
 const textLink =
   "border-b border-transparent py-1 text-[15px] font-semibold text-accent transition-colors hover:border-gold";
 
@@ -72,7 +72,7 @@ function Hero() {
       <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-navy/95 via-navy/65 via-40% to-transparent to-85% md:bg-linear-to-r md:from-navy/85 md:via-navy/60 md:to-navy/5" />
       <div className="relative z-10 mx-auto w-full max-w-7xl px-6 pt-20 pb-24 md:py-20 lg:px-8">
         <div className="max-w-xl text-white">
-          <h1 className="font-serif text-[clamp(3.1rem,6.5vw,6.5rem)] leading-none tracking-[-0.04em]">
+          <h1 className="font-serif text-[clamp(2.6rem,4.8vw,4.75rem)] leading-none tracking-[-0.04em]">
             Your wealth.
             <br />
             Your life.
@@ -144,7 +144,7 @@ function Chapters() {
               key={chapter.title}
               className="flex flex-col items-start py-7 md:px-6 md:py-0 md:first:pl-0 md:last:pr-0 lg:px-9"
             >
-              <h3 className="max-w-64 font-serif text-3xl leading-tight tracking-[-0.025em] text-ink lg:text-[2.6rem]">
+              <h3 className="max-w-64 font-serif text-[1.7rem] leading-tight tracking-[-0.025em] text-ink lg:text-[2rem]">
                 {chapter.title}
               </h3>
               <p className="mt-4 mb-5 max-w-xs">{chapter.body}</p>
