@@ -189,7 +189,7 @@ function Approach() {
           <p className="mb-4 text-xs font-semibold tracking-[0.16em] text-accent uppercase">
             Our Approach
           </p>
-          <h2 className="font-serif text-4xl leading-[1.1] tracking-[-0.03em] text-ink lg:text-[3.5rem]">
+          <h2 className="font-serif text-[2rem] leading-[1.1] tracking-[-0.03em] text-ink lg:text-[2.75rem]">
             Fee-only.
             <br />
             No commissions.
@@ -237,7 +237,7 @@ function Process() {
               key={step.title}
               className="py-6 md:px-6 md:py-0 md:first:pl-0 md:last:pr-0 lg:px-8"
             >
-              <h3 className="mb-3 font-serif text-3xl tracking-[-0.025em] text-ink lg:text-5xl">
+              <h3 className="mb-3 font-serif text-[1.7rem] leading-tight tracking-[-0.025em] text-ink lg:text-[2rem]">
                 {step.title}
               </h3>
               <p className="leading-relaxed">{step.body}</p>

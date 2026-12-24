@@ -75,7 +75,7 @@ export default async function InsightsPage() {
         <section id="articles" className="scroll-mt-20 py-12 lg:py-18">
           <div className="mx-auto max-w-7xl px-6 lg:px-8">
             <SectionIntro
-              eyebrow="From Bryan Klein"
+              eyebrow="From Bryan"
               title="Latest insights"
               intro="Perspectives on markets, retirement and the financial decisions that matter most."
             />

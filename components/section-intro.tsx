@@ -14,7 +14,7 @@ export function SectionIntro({
         <p className="mb-4 text-xs font-semibold tracking-[0.16em] text-accent uppercase">
           {eyebrow}
         </p>
-        <h2 className="font-serif text-4xl leading-[1.1] tracking-[-0.03em] text-ink lg:text-[3.5rem]">
+        <h2 className="font-serif text-[2rem] leading-[1.1] tracking-[-0.03em] text-ink lg:text-[2.75rem]">
           {title}
         </h2>
       </div>

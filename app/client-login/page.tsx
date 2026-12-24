@@ -33,7 +33,7 @@ export default function ClientLoginPage() {
           <div className="mx-auto max-w-7xl px-6 lg:px-8">
             <div className="mx-auto grid max-w-[1060px] border-t-[3px] border-gold bg-white shadow-[0_2px_14px_#111e2e09] md:grid-cols-[1.22fr_0.78fr]">
               <div className="px-6 py-8 md:p-8 lg:px-14 lg:py-12">
-                <h2 className="mb-4 font-serif text-4xl leading-[1.12] tracking-[-0.03em] text-ink lg:text-[3.25rem]">
+                <h2 className="mb-4 font-serif text-3xl leading-[1.12] tracking-[-0.03em] text-ink lg:text-[2.5rem]">
                   Access your account
                 </h2>
                 <p className="mb-7 max-w-lg text-[17px] leading-relaxed">

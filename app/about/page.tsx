@@ -100,11 +100,11 @@ function Portrait({
 
 function Bio({
   role,
-  name,
+  firstName,
   children,
 }: {
   role: string;
-  name: string;
+  firstName: string;
   children: ReactNode;
 }) {
   return (
@@ -112,8 +112,8 @@ function Bio({
       <p className="mb-3 text-xs font-semibold tracking-[0.16em] text-accent uppercase">
         {role}
       </p>
-      <h2 className="mb-6 font-serif text-5xl leading-[1.1] tracking-[-0.03em] text-ink lg:text-7xl">
-        Meet {name}
+      <h2 className="mb-6 font-serif text-4xl leading-[1.1] tracking-[-0.03em] text-ink lg:text-5xl">
+        Meet {firstName}
       </h2>
       <div className="mb-7 h-0.5 w-21 bg-gold" />
       <div className="max-w-3xl space-y-5 leading-[1.8]">{children}</div>
@@ -132,7 +132,7 @@ function BryanProfile() {
         />
         <Bio
           role="Principal Wealth Advisor, CFP® Professional, M.S."
-          name="Bryan Klein"
+          firstName="Bryan"
         >
           <p>
             After graduating from Texas Tech in 2001 with a degree in business
@@ -210,7 +210,7 @@ function LeahProfile() {
             role="Director of Marketing"
           />
         </div>
-        <Bio role="Director of Marketing" name="Leah Klein">
+        <Bio role="Director of Marketing" firstName="Leah">
           <p>
             As the founder and owner of Klein Marketing, Leah oversees the
             digital presence of Klein Wealth Management, including website
@@ -244,7 +244,7 @@ function FiduciaryPromise() {
           <p className="mb-4 text-xs font-semibold tracking-[0.16em] text-accent uppercase">
             Our Philosophy
           </p>
-          <h2 className="mb-6 font-serif text-4xl leading-[1.1] tracking-[-0.03em] text-ink lg:text-[3.5rem]">
+          <h2 className="mb-6 font-serif text-[2rem] leading-[1.1] tracking-[-0.03em] text-ink lg:text-[2.75rem]">
             The Fiduciary Promise
           </h2>
           <div className="leading-[1.8]">
@@ -285,7 +285,7 @@ function Values() {
     <section className="border-t border-border bg-linen py-12 lg:py-20">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <div className="mb-9 grid gap-4 md:grid-cols-2 md:items-center md:gap-12">
-          <h2 className="font-serif text-4xl leading-[1.1] tracking-[-0.03em] text-ink lg:text-6xl">
+          <h2 className="font-serif text-[2rem] leading-[1.1] tracking-[-0.03em] text-ink lg:text-[2.75rem]">
             A thoughtful approach to wealth.
           </h2>
           <p className="max-w-xl text-[17px] leading-relaxed">
